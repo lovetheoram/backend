@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ user.name }} (ID: {{ user.id }}, Role: {{ user.role }})</p>
+
+{% if user.role == "candidate" %}
+    <h3>Candidate Actions</h3>
+    <ul>
+        <li><a href="/resume">Create / Update Resume</a></li>
+        <li><a href="/candidate/matches">View Matching Projects</a></li>
+    </ul>
+{% elif user.role == "project_owner" %}
+    <h3>Project Owner Actions</h3>
+    <ul>
+        <li><a href="/requirement">Post Project Requirement</a></li>
+        <li><a href="/project/matches">View Matching Candidates</a></li>
+    </ul>
+{% endif %}
+{% endblock %}

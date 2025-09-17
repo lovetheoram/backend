@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Matches for Requirement: {{ requirement.title }}</h2>
+<table border="1">
+  <tr>
+    <th>Candidate</th>
+    <th>Match Score (%)</th>
+    <th>Action</th>
+  </tr>
+  {% for match in matches %}
+  <tr>
+    <td>{{ match.candidate }}</td>
+    <td>{{ match.score }}</td>
+    <td><a href="/resume/{{ match.resume_id }}">View Resume</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

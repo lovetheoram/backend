@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Sign Up</h2>
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+
+<form method="post">
+    <input type="number" name="user_id" placeholder="Employee ID (numeric)" required><br><br>
+    <input type="text" name="name" placeholder="Full Name" required><br><br>
+    <input type="password" name="password" placeholder="Password" required><br><br>
+    
+    <select name="role" required aria-label="Role">
+        <option value="" disabled selected>Select Role</option>
+        <option value="candidate">Candidate</option>
+        <option value="project_owner">Project Owner</option>
+    </select><br><br>
+    <button type="submit">Sign Up</button>
+</form>
+
+<p>Already have an account? <a href="/login">Login here</a></p>
+{% endblock %}

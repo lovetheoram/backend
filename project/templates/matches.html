@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Matching Results</h2>
+<table border="1">
+    <tr>
+        <th>Project Requirement</th>
+        <th>Candidate</th>
+        <th>Match Score (%)</th>
+    </tr>
+    {% for match in matches %}
+    <tr>
+        <td>{{ match.requirement }}</td>
+        <td>{{ match.candidate }}</td>
+        <td>{{ match.score }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Requirement</h2>
+
+<form method="post">
+    <label>Title:</label><br>
+    <input type="text" name="title" value="{{ requirement.title }}" placeholder="title" required><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description" placeholder="description" required>{{ requirement.description }}</textarea><br><br>
+
+    <label>Level 1 Skills:</label><br>
+    <input type="text" name="l1_skills" value="{{ requirement.l1_skills }}" placeholder="l1_sills" required><br><br>
+
+    <label>Level 2 Skills:</label><br>
+    <input type="text" name="l2_skills" value="{{ requirement.l2_skills }}" placeholder="l2_skills" required><br><br>
+
+    <label>Level 3 Skills:</label><br>
+    <input type="text" name="l3_skills" value="{{ requirement.l3_skills }}" placeholder="l3_skills" required><br><br>
+
+    <label>Soft Skills:</label><br>
+    <input type="text" name="soft_skills" value="{{ requirement.soft_skills }}" placeholder="soft_skills" required><br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+<p><a href="/requirements">Back to List</a></p>
+{% endblock %}

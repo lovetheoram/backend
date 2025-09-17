@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Requirement Details</h2>
+
+<p><strong>ID:</strong> {{ requirement.id }}</p>
+<p><strong>Title:</strong> {{ requirement.title }}</p>
+<p><strong>Description:</strong> {{ requirement.description }}</p>
+<p><strong>L1 Skills:</strong> {{ requirement.l1_skills }}</p>
+<p><strong>L2 Skills:</strong> {{ requirement.l2_skills }}</p>
+<p><strong>L3 Skills:</strong> {{ requirement.l3_skills }}</p>
+<p><strong>Soft Skills:</strong> {{ requirement.soft_skills }}</p>
+<p><strong>Owner ID:</strong> {{ requirement.user_id }}</p>
+
+<p>
+    <a href="/requirement/{{ requirement.id }}/edit">Edit</a> | 
+    <a href="/requirement/{{ requirement.id }}/delete" onclick="return confirm('Delete this requirement?');">Delete</a>
+</p>
+
+<p><a href="/requirements">Back to List</a></p>
+{% endblock %}

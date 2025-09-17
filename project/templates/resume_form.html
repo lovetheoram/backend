@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Submit Resume</h2>
+<form method="post">
+    <input type="number" name="candidate_id" placeholder="Candidate ID" required><br>
+    <textarea name="summary" placeholder="Summary"></textarea><br>
+    <textarea name="education" placeholder="Education"></textarea><br>
+    <input type="number" name="experience_years" placeholder="Experience Years"><br>
+    <textarea name="projects" placeholder="Projects"></textarea><br>
+    <textarea name="certifications" placeholder="Certifications"></textarea><br>
+    <input type="text" name="l1_skills" placeholder="L1 Skills (ids comma separated)"><br>
+    <input type="text" name="l2_skills" placeholder="L2 Skills (ids comma separated)"><br>
+    <input type="text" name="l3_skills" placeholder="L3 Skills (ids comma separated)"><br>
+    <input type="text" name="soft_skills" placeholder="Soft Skills (ids comma separated)"><br>
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}
