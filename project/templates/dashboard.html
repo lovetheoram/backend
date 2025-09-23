@@ -1,19 +1,29 @@
 {% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
 {% block content %}
-<h2>Dashboard</h2>
-<p>Welcome, {{ user.name }} (ID: {{ user.id }}, Role: {{ user.role }})</p>
+<h2>Welcome, {{ user.name }}</h2>
 
-{% if user.role == "candidate" %}
-    <h3>Candidate Actions</h3>
-    <ul>
-        <li><a href="/resume">Create / Update Resume</a></li>
-        <li><a href="/candidate/matches">View Matching Projects</a></li>
-    </ul>
-{% elif user.role == "project_owner" %}
-    <h3>Project Owner Actions</h3>
-    <ul>
-        <li><a href="/requirement">Post Project Requirement</a></li>
-        <li><a href="/project/matches">View Matching Candidates</a></li>
-    </ul>
-{% endif %}
+<p class="text-muted">Choose an action below:</p>
+
+<div class="list-group mt-3">
+    {% if user.role == "candidate" %}
+        <a href="/resume" class="list-group-item list-group-item-action">Update Resume</a>
+        <a href="/resume/{{ user.id }}" class="list-group-item list-group-item-action">View Public Resume</a>
+        <a href="/candidate/profile" class="list-group-item list-group-item-action">Edit Profile</a>
+        <a href="/candidate/public/{{ user.id }}" class="list-group-item list-group-item-action">Public Profile</a>
+        <a href="/candidate/matches" class="list-group-item list-group-item-action">Matching Projects</a>
+
+    {% elif user.role == "project_owner" %}
+        <a href="/requirements" class="list-group-item list-group-item-action">Manage Requirements</a>
+        <a href="/requirement" class="list-group-item list-group-item-action">Create Requirement</a>
+        <a href="/project/profile" class="list-group-item list-group-item-action">Project Profile</a>
+        <a href="/project/public/{{ user.id }}" class="list-group-item list-group-item-action">Public Profile</a>
+        <a href="/project/matches" class="list-group-item list-group-item-action">Candidate Matches</a>
+
+    {% elif user.role == "admin" %}
+        <a href="/admin/skills" class="list-group-item list-group-item-action">Manage Skills</a>
+        <a href="/admin/users" class="list-group-item list-group-item-action">Manage Users</a>
+        <a href="/admin/projects" class="list-group-item list-group-item-action">Manage Projects</a>
+    {% endif %}
+</div>
 {% endblock %}

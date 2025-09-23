@@ -1,0 +1,33 @@
+<form action="/requirement/{{ requirement.id }}/edit" method="post">
+
+    <label>Title:</label>
+    <input type="text" name="title"
+           value="{{ requirement.title }}"
+           placeholder="Enter requirement title"><br><br>
+
+    <label>Description:</label>
+    <textarea name="description"
+              placeholder="Enter a short description">{{ requirement.description }}</textarea><br><br>
+
+    <label>L1 Skills:</label>
+    <input type="text" name="l1_skills"
+           value="{{ requirement.l1_skills }}"
+           placeholder="e.g., Python, SQL"><br><br>
+
+    <label>L2 Skills:</label>
+    <input type="text" name="l2_skills"
+           value="{{ requirement.l2_skills }}"
+           placeholder="e.g., Django, FastAPI"><br><br>
+
+    <label>L3 Skills:</label>
+    <input type="text" name="l3_skills"
+           value="{{ requirement.l3_skills }}"
+           placeholder="e.g., AWS, Docker"><br><br>
+
+    <label>Soft Skills:</label>
+    <input type="text" name="soft_skills"
+           value="{{ requirement.soft_skills }}"
+           placeholder="e.g., Communication, Teamwork"><br><br>
+
+    <button type="submit">Update Requirement</button>
+</form>

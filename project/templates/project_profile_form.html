@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Project Profile</h2>
+<p><strong>User ID:</strong> {{ user.id }}</p>
+<p><strong>Name:</strong> {{ user.name }}</p>
+<form method="post" action="/project/profile">
+    <label>Contact Person:</label><br>
+    <input type="text"  name="contact_person" value="{{ profile.contact_person if profile else '' }}" placeholder="Enter phone"><br><br>
+
+    <label>Location:</label><br>
+    <input type="text" name="location" value="{{ profile.location if profile else '' }}" placeholder="Enter location"><br><br>
+
+    <label for="is_active">Is Active?</label>
+    <input type="checkbox" id="is_active" name="is_active" value="true"
+           {% if profile and profile.is_active %}checked{% endif %}><br><br>
+
+    <button type="submit" class="btn">Save</button>
+</form>
+{% endblock %}

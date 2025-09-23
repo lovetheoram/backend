@@ -1,20 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>My Matching Projects</h2>
-<table border="1">
-  <tr>
-    <th>Requirement</th>
-    <th>Project Owner</th>
-    <th>Match Score (%)</th>
-    <th>Action</th>
-  </tr>
-  {% for match in matches %}
-  <tr>
-    <td>{{ match.requirement }}</td>
-    <td>{{ match.project_owner }}</td>
-    <td>{{ match.score }}</td>
-    <td><a href="/requirement/{{ match.requirement_id }}">View Details</a></td>
-  </tr>
-  {% endfor %}
+<h2>Matching Projects</h2>
+
+{% if matches %}
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Test link</th>
+        
+    </tr>
+    {% for match in matches %}
+    <tr>
+        <td>{{ match.title }}</td>
+        <td>{{ match.test_link }}%</td>
+        
+    </tr>
+    {% endfor %}
 </table>
+{% else %}
+<p>No matches found yet. Please update your resume.</p>
+{% endif %}
 {% endblock %}

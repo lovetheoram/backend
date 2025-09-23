@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Public Resume{% endblock %}
+{% block content %}
+<section class="profile-section">
+    <h2>Public Resume</h2>
+
+    <div class="profile-details">
+        <p><strong>Summary:</strong> {{ resume.summary }}</p>
+        <p><strong>Education:</strong> {{ resume.education }}</p>
+        <p><strong>Experience (Years):</strong> {{ resume.experience_years }}</p>
+        <p><strong>Projects:</strong> {{ resume.projects }}</p>
+        <p><strong>Certifications:</strong> {{ resume.certifications }}</p>
+    </div>
+
+    <hr>
+
+    <h3>Skills</h3>
+    <p><strong>L1 Skills:</strong> {{ l1_names }}</p>
+    <p><strong>L2 Skills:</strong> {{ l2_names }}</p>
+    <p><strong>L3 Skills:</strong> {{ l3_names }}</p>
+    <p><strong>Soft Skills:</strong> {{ soft_names }}</p>
+</section>
+{% endblock %}

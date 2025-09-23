@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Profile</h2>
+
+<form method="post" action="/profile">
+    <label>Phone:</label><br>
+    <input type="text" name="phone" value="{{ profile.phone }}"  placeholder="phone"><br><br>
+
+    <label>Location:</label><br>
+    <input type="text" name="location" value="{{ profile.location }}" placeholder="location" required><br><br>
+
+    <button type="submit" class="btn">Save Changes</button>
+</form>
+
+{% endblock %}

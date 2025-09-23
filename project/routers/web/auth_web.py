@@ -37,6 +37,15 @@ def signup(
     hashed_password = bcrypt.hash(password)
     user = models.User(id=user_id, name=name, password_hash=hashed_password, role=role)
     db.add(user)
+
+    # ✅ Create a blank CandidateProfile immediately
+    candidateProfile = models.CandidateProfile(user_id=user_id, phone="", location="")
+    projectProfile = models.ProjectProfile(project_id=user_id, contact_person="", location="")
+
+    db.add(candidateProfile)
+    db.add(projectProfile)
+
+    
     db.commit()
     return RedirectResponse("/login", status_code=303)
 

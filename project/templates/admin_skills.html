@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Manage Skills</h2>
+
+<form method="post" action="/admin/skills/add">
+    <label>Skill Name:</label><br>
+    <input type="text" name="skill_name" placeholder="Enter skill name" required><br><br>
+    <button type="submit" class="btn">Add Skill</button>
+</form>
+
+<h3>Existing Skills</h3>
+<ul>
+    {% for skill in skills %}
+        <li>{{ skill.name }} 
+            <a href="/admin/skills/delete/{{ skill.id }}" onclick="return confirm('Delete this skill?')">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

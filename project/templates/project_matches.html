@@ -1,18 +1,36 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Matches for Requirement: {{ requirement.title }}</h2>
-<table border="1">
-  <tr>
-    <th>Candidate</th>
-    <th>Match Score (%)</th>
-    <th>Action</th>
-  </tr>
-  {% for match in matches %}
-  <tr>
-    <td>{{ match.candidate }}</td>
-    <td>{{ match.score }}</td>
-    <td><a href="/resume/{{ match.resume_id }}">View Resume</a></td>
-  </tr>
-  {% endfor %}
-</table>
+<h2>Matches for Project: {{ project_name }}</h2>
+
+{% if requirements %}
+    {% for req in requirements %}
+        <div class="card p-3 mb-4 shadow-sm">
+            <h4 class="mb-3">Requirement: {{ req.requirement_title }}</h4>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Score</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for cand in req.candidates %}
+                    <tr>
+                        <td>{{ cand.candidate_name }}</td>
+                        <td>{{ cand.score }}%</td>
+                        <td>
+                            <a class="btn btn-sm btn-info" href="/candidate/public/{{ cand.candidate_id }}">Profile</a>
+                            <a class="btn btn-sm btn-secondary" href="/resume/{{ cand.candidate_id }}">Resume</a>
+                            <a class="btn btn-sm btn-primary" href="/requirement/{{ req.requirement_id }}">Requirement</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endfor %}
+{% else %}
+<p class="alert alert-warning">No matching candidates found yet.</p>
+{% endif %}
 {% endblock %}

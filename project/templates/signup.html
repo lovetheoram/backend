@@ -1,23 +1,34 @@
 {% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
 {% block content %}
-<h2>Sign Up</h2>
+<section class="form-section">
+    <h2>Create an Account</h2>
 
-{% if error %}
-<p style="color:red">{{ error }}</p>
-{% endif %}
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
 
-<form method="post">
-    <input type="number" name="user_id" placeholder="Employee ID (numeric)" required><br><br>
-    <input type="text" name="name" placeholder="Full Name" required><br><br>
-    <input type="password" name="password" placeholder="Password" required><br><br>
-    
-    <select name="role" required aria-label="Role">
-        <option value="" disabled selected>Select Role</option>
-        <option value="candidate">Candidate</option>
-        <option value="project_owner">Project Owner</option>
-    </select><br><br>
-    <button type="submit">Sign Up</button>
-</form>
+    <form method="post" class="auth-form">
+        <label for="user_id">Employee ID</label>
+        <input type="number" id="user_id" name="user_id" placeholder="Numeric ID" required>
 
-<p>Already have an account? <a href="/login">Login here</a></p>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="******" required>
+
+        <label for="role">Role</label>
+        <select name="role" id="role" required>
+            <option value="" disabled selected>Select Role</option>
+            <option value="candidate">Candidate</option>
+            <option value="project_owner">Project Owner</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="/login">Login here</a></p>
+</section>
 {% endblock %}

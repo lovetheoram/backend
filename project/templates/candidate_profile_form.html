@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Candidate Profile{% endblock %}
+{% block content %}
+<section class="form-section">
+    <h2>Candidate Profile</h2>
+
+    <p><strong>User ID:</strong> {{ user.id }}</p>
+    <p><strong>Name:</strong> {{ user.name }}</p>
+
+    <form method="post" action="/candidate/profile" class="profile-form">
+        <label for="phone">Phone</label>
+        <input id="phone" type="text" name="phone"
+               value="{{ profile.phone if profile else '' }}"
+               placeholder="Phone number">
+
+        <label for="location">Location</label>
+        <input id="location" type="text" name="location"
+               value="{{ profile.location if profile else '' }}"
+               placeholder="City, State">
+
+        <label for="is_free">
+            <input id="is_free" type="checkbox" name="is_free"
+                   {% if profile and profile.is_free %}checked{% endif %}>
+            Available for Project
+        </label>
+
+        <button type="submit" class="btn primary">Save Profile</button>
+    </form>
+</section>
+{% endblock %}

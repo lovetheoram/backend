@@ -1,17 +1,62 @@
 {% extends "base.html" %}
+{% block title %}Resume{% endblock %}
 {% block content %}
-<h2>Submit Resume</h2>
-<form method="post">
-    <input type="number" name="candidate_id" placeholder="Candidate ID" required><br>
-    <textarea name="summary" placeholder="Summary"></textarea><br>
-    <textarea name="education" placeholder="Education"></textarea><br>
-    <input type="number" name="experience_years" placeholder="Experience Years"><br>
-    <textarea name="projects" placeholder="Projects"></textarea><br>
-    <textarea name="certifications" placeholder="Certifications"></textarea><br>
-    <input type="text" name="l1_skills" placeholder="L1 Skills (ids comma separated)"><br>
-    <input type="text" name="l2_skills" placeholder="L2 Skills (ids comma separated)"><br>
-    <input type="text" name="l3_skills" placeholder="L3 Skills (ids comma separated)"><br>
-    <input type="text" name="soft_skills" placeholder="Soft Skills (ids comma separated)"><br>
-    <button type="submit">Submit</button>
-</form>
+<section class="form-section">
+    <h2>Create / Update Resume</h2>
+
+    <form method="post" action="/resume" class="resume-form">
+        <label for="summary">Summary</label>
+        <textarea id="summary" name="summary" rows="3" placeholder="Brief summary...">{{ resume.summary if resume else '' }}</textarea>
+
+        <label for="education">Education</label>
+        <input id="education" type="text" name="education"
+               value="{{ resume.education if resume else '' }}"
+               placeholder="e.g., B.Tech">
+
+        <label for="experience_years">Years of Experience</label>
+        <input id="experience_years" type="number" name="experience_years"
+               value="{{ resume.experience_years if resume else '' }}"
+               placeholder="e.g., 3">
+
+        <label for="projects">Projects</label>
+        <textarea id="projects" name="projects" rows="3"
+                  placeholder="List major projects...">{{ resume.projects if resume else '' }}</textarea>
+
+        <label for="certifications">Certifications</label>
+        <textarea id="certifications" name="certifications" rows="2"
+                  placeholder="Any certifications...">{{ resume.certifications if resume else '' }}</textarea>
+
+        <h3>Skills</h3>
+        {% for level in ["l1_skills","l2_skills","l3_skills","soft_skills"] %}
+            {% set raw = get_attr(resume, level) if resume else '' %}
+            {% set selected_values = raw.split(',') if raw else [] %}
+            <label for="{{ level }}">{{ level.replace('_',' ').title() }}</label>
+            <select class="multi-select" id="{{ level }}" name="{{ level }}" multiple="multiple"
+                    title="{{ level.replace('_',' ').title() }}">
+                {% for skill in skills %}
+                    <option value="{{ skill.id }}"
+                        {% if skill.id|string in selected_values %}selected{% endif %}>
+                        {{ skill.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        {% endfor %}
+
+        <button type="submit" class="btn primary">Save Resume</button>
+    </form>
+</section>
+
+<!-- Select2 Assets -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+$(function() {
+    $('.multi-select').select2({
+        placeholder: "Select skills",
+        allowClear: true,
+        width: '100%'
+    });
+});
+</script>
 {% endblock %}
